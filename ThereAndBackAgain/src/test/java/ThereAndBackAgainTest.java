@@ -158,4 +158,26 @@ public class ThereAndBackAgainTest {
         System.out.println(i);
     }
 
+    @DisplayName("Testing ThereAndBackAgain")
+    @Test
+    public void testFour() {
+        ThereAndBackAgain thereAndBackAgain = new ThereAndBackAgain("0");
+
+        thereAndBackAgain.addEdge("0", "1", 2);
+        thereAndBackAgain.addEdge("1", "2", 1);
+        thereAndBackAgain.addEdge("2", "3", 2);
+        thereAndBackAgain.addEdge("1", "4", 3);
+        thereAndBackAgain.addEdge("3", "5", 5);
+        thereAndBackAgain.addEdge("4", "5", 5);
+        thereAndBackAgain.addEdge("4", "6", 10);
+        thereAndBackAgain.addEdge("5", "6", 1);
+        thereAndBackAgain.addEdge("6", "7", 3);
+
+        thereAndBackAgain.doIt();
+        System.out.println(thereAndBackAgain.goalVertex());
+        System.out.println(thereAndBackAgain.goalCost());
+        System.out.println(thereAndBackAgain.getOneLongestPath());
+        System.out.println(thereAndBackAgain.getOtherLongestPath());
+    }
+
 }
