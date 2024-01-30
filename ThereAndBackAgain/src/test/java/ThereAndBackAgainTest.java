@@ -15,6 +15,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.function.Executable;
 
+import java.util.Collections;
 import java.util.Iterator;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -161,9 +162,12 @@ public class ThereAndBackAgainTest {
     @DisplayName("Testing ThereAndBackAgain")
     @Test
     public void testFour() {
-        ThereAndBackAgain thereAndBackAgain = new ThereAndBackAgain("0");
+        ThereAndBackAgain thereAndBackAgain = new ThereAndBackAgain("a");
 
-        thereAndBackAgain.addEdge("0", "1", 2);
+        thereAndBackAgain.addEdge("a", "1", 2);
+        thereAndBackAgain.addEdge("1", "b", 100);
+        thereAndBackAgain.addEdge("1", "c", 1);
+        thereAndBackAgain.addEdge("c", "a", 1);
         thereAndBackAgain.addEdge("1", "2", 1);
         thereAndBackAgain.addEdge("2", "3", 2);
         thereAndBackAgain.addEdge("1", "4", 3);
@@ -174,10 +178,35 @@ public class ThereAndBackAgainTest {
         thereAndBackAgain.addEdge("6", "7", 3);
 
         thereAndBackAgain.doIt();
-        System.out.println(thereAndBackAgain.goalVertex());
-        System.out.println(thereAndBackAgain.goalCost());
+        assertEquals("b", thereAndBackAgain.goalVertex());
+        assertEquals(102.0, thereAndBackAgain.goalCost());
         System.out.println(thereAndBackAgain.getOneLongestPath());
         System.out.println(thereAndBackAgain.getOtherLongestPath());
+    }
+
+    @DisplayName("Testing ThereAndBackAgain With No Solution")
+    @Test
+    public void testFive() {
+        ThereAndBackAgain thereAndBackAgain = new ThereAndBackAgain("0");
+
+        thereAndBackAgain.addEdge("0", "1", 2);
+        thereAndBackAgain.addEdge("1", "2", 1);
+        thereAndBackAgain.addEdge("2", "3", 2);
+        thereAndBackAgain.addEdge("1", "4", 3);
+        thereAndBackAgain.addEdge("3", "5", 5);
+        thereAndBackAgain.addEdge("4", "6", 10);
+        thereAndBackAgain.addEdge("5", "6", 1);
+        thereAndBackAgain.addEdge("6", "7", 3);
+        thereAndBackAgain.addEdge("8", "9", 1000);
+        assertThrows(IllegalArgumentException.class, ()-> thereAndBackAgain.addEdge("7", "6", 5) );
+
+        thereAndBackAgain.doIt();
+        assertNull(thereAndBackAgain.goalVertex());
+        assertEquals(0.0, thereAndBackAgain.goalCost());
+        assertEquals(Collections.EMPTY_LIST, thereAndBackAgain.getOneLongestPath());
+        assertEquals(Collections.EMPTY_LIST, thereAndBackAgain.getOtherLongestPath());
+        assertThrows(IllegalStateException.class, ()-> thereAndBackAgain.doIt() );
+
     }
 
 }
