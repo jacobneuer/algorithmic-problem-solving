@@ -10,21 +10,88 @@ assertThrows - assertThrows(IllegalArgumentException.class, () -> user.setAge("2
 disable test - @Disabled/@Disabled("Why Disabled")
 */
 
-import edu.yu.da.Dijkstra;
-import edu.yu.da.DirectedEdge;
-import edu.yu.da.EdgeWeightedDigraph;
+import edu.yu.da.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.function.Executable;
+
+import java.util.Iterator;
+
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ThereAndBackAgainTest {
 
     @DisplayName("Test Dijkstra")
     @Test
     public void testOne() {
-        EdgeWeightedDigraph graph = new EdgeWeightedDigraph(8);
+        DynamicVertexEdgeWeightedDigraph graph = new DynamicVertexEdgeWeightedDigraph();
 
+        DirectedEdge edge1 = new DirectedEdge(0, 1, 2);
+        DirectedEdge edge11 = new DirectedEdge(1, 0, 2);
+
+        DirectedEdge edge2 = new DirectedEdge(1, 2, 1);
+        DirectedEdge edge12 = new DirectedEdge(2, 1, 1);
+
+        DirectedEdge edge3 = new DirectedEdge(1, 4, 3);
+        DirectedEdge edge13 = new DirectedEdge(4, 1, 3);
+
+        DirectedEdge edge4 = new DirectedEdge(3, 5, 50);
+        DirectedEdge edge14 = new DirectedEdge(5, 3, 50);
+
+        DirectedEdge edge5 = new DirectedEdge(4, 5, 5);
+        DirectedEdge edge15 = new DirectedEdge(5, 4, 5);
+
+        DirectedEdge edge6 = new DirectedEdge(4, 6, 10);
+        DirectedEdge edge16 = new DirectedEdge(6, 4, 10);
+
+        DirectedEdge edge7 = new DirectedEdge(5, 6, 1);
+        DirectedEdge edge17 = new DirectedEdge(6, 5, 1);
+
+        DirectedEdge edge8 = new DirectedEdge(6, 7, 3);
+        DirectedEdge edge18 = new DirectedEdge(7, 6, 3);
+
+        DirectedEdge edge9 = new DirectedEdge(2, 3, 2);
+        DirectedEdge edge19 = new DirectedEdge(3, 2, 2);
+
+        DirectedEdge edge111 = new DirectedEdge(0, 8, 100);
+        DirectedEdge edge112 = new DirectedEdge(8, 0, 100);
+
+        graph.addEdge(edge1);
+        graph.addEdge(edge2);
+        graph.addEdge(edge3);
+        graph.addEdge(edge4);
+        graph.addEdge(edge5);
+        graph.addEdge(edge6);
+        graph.addEdge(edge7);
+        graph.addEdge(edge8);
+        graph.addEdge(edge9);
+
+        graph.addEdge(edge11);
+        graph.addEdge(edge12);
+        graph.addEdge(edge13);
+        graph.addEdge(edge14);
+        graph.addEdge(edge15);
+        graph.addEdge(edge16);
+        graph.addEdge(edge17);
+        graph.addEdge(edge18);
+        graph.addEdge(edge19);
+
+        graph.addEdge(edge111);
+        graph.addEdge(edge112);
+
+        Dijkstra dijkstra = new Dijkstra(graph, 0);
+        for (DirectedEdge e: dijkstra.pathTo(7)) {
+            System.out.println(e);
+        }
+        IndexMaxPQ<Double> maxPQ = dijkstra.maxPQ();
+        int i = maxPQ.delMax();
+        System.out.println(i);
+    }
+    @DisplayName("Test New Graph Class")
+    @Test
+    public void testTwo() {
+        DynamicVertexEdgeWeightedDigraph graph = new DynamicVertexEdgeWeightedDigraph();
         DirectedEdge edge1 = new DirectedEdge(0, 1, 2);
         DirectedEdge edge11 = new DirectedEdge(1, 0, 2);
 
@@ -72,10 +139,23 @@ public class ThereAndBackAgainTest {
         graph.addEdge(edge18);
         graph.addEdge(edge19);
 
-        Dijkstra dijkstra = new Dijkstra(graph, 0);
-        for (DirectedEdge e: dijkstra.pathTo(7)) {
-            System.out.println(e);
-        }
+        assertEquals(graph.V(), 8);
+        assertEquals(graph.E(), 18);
+        assertEquals(graph.outdegree(4), 3);
+        assertEquals(graph.indegree(4), 3);
+        System.out.println(graph);
+    }
+
+    @DisplayName("Test Max PQ")
+    @Test
+    public void testThree() {
+        IndexMaxPQ<Double> maxPQ = new IndexMaxPQ<>(10);
+        maxPQ.insert(0, 5.0);
+        maxPQ.insert(2, 3.0);
+        maxPQ.insert(7, 2.0);
+        maxPQ.decreaseKey(0, 2.4);
+        int i = maxPQ.delMax();
+        System.out.println(i);
     }
 
 }

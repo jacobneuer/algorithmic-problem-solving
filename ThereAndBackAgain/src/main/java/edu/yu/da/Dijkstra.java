@@ -4,11 +4,11 @@ import java.util.*;
 
 public class Dijkstra {
     private double[] distTo;
-    private Map<Integer, List<DirectedEdge>> edgeTo;
+    public Map<Integer, List<DirectedEdge>> edgeTo;
     private IndexMinPQ<Double> pq;
     private IndexMaxPQ<Double> maxPQ;
 
-    public Dijkstra(EdgeWeightedDigraph G, int s) {
+    public Dijkstra(DynamicVertexEdgeWeightedDigraph G, int s) {
         for (DirectedEdge e : G.edges()) {
             if (e.weight() < 0)
                 throw new IllegalArgumentException("edge " + e + " has negative weight");
@@ -103,7 +103,7 @@ public class Dijkstra {
     // check optimality conditions:
     // (i) for all edges e:            distTo[e.to()] <= distTo[e.from()] + e.weight()
     // (ii) for all edge e on the SPT: distTo[e.to()] == distTo[e.from()] + e.weight()
-    private boolean check(EdgeWeightedDigraph G, int s) {
+    private boolean check(DynamicVertexEdgeWeightedDigraph G, int s) {
 
         // check that edge weights are non-negative
         for (DirectedEdge e : G.edges()) {
