@@ -137,16 +137,25 @@ public class ThereAndBackAgain extends ThereAndBackAgainBase {
 
     @Override
     public String goalVertex() {
+        if (!this.theDeedHasBeenDone) {
+            throw new IllegalStateException("doIt() has not yet been invoked");
+        }
         return this.goalVertex;
     }
 
     @Override
     public double goalCost() {
+        if (!this.theDeedHasBeenDone) {
+            throw new IllegalStateException("doIt() has not yet been invoked");
+        }
         return this.goalCost;
     }
 
     @Override
     public List<String> getOneLongestPath() {
+        if (!this.theDeedHasBeenDone) {
+            throw new IllegalStateException("doIt() has not yet been invoked");
+        }
         if (!this.candidateFound) {
             return Collections.EMPTY_LIST;
         }
@@ -162,6 +171,9 @@ public class ThereAndBackAgain extends ThereAndBackAgainBase {
 
     @Override
     public List<String> getOtherLongestPath() {
+        if (!this.theDeedHasBeenDone) {
+            throw new IllegalStateException("doIt() has not yet been invoked");
+        }
         if (!this.candidateFound) {
             return Collections.EMPTY_LIST;
         }
