@@ -1,7 +1,7 @@
 package edu.yu.da;
 
 import java.util.*;
-
+//Source for the majority of the code: https://algs4.cs.princeton.edu/44sp/DijkstraSP.java.html
 public class Dijkstra {
     private double[] distTo;
     public Map<Integer, List<DirectedEdge>> edgeTo;
