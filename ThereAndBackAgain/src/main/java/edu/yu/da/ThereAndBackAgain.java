@@ -19,7 +19,7 @@ public class ThereAndBackAgain extends ThereAndBackAgainBase {
 
     public ThereAndBackAgain(String startVertex) {
         super(startVertex);
-        if (startVertex.length() < 1) {
+        if (startVertex == null || startVertex.length() < 1) {
             throw new IllegalArgumentException("Start Vertex Length is Less Than One");
         }
         this.graph = new DynamicVertexEdgeWeightedDigraph();
@@ -34,11 +34,11 @@ public class ThereAndBackAgain extends ThereAndBackAgainBase {
 
     @Override
     public void addEdge(String v, String w, double weight) {
+        if (w == null || v == null || v.length() < 1 || w.length() < 1) {
+            throw new IllegalArgumentException("Can't add String vertex with length less than one");
+        }
         if (v.equals(w)) {
             throw new IllegalArgumentException("Can't add an edge to the same vertex");
-        }
-        if (v.length() < 1 || w.length() < 1) {
-            throw new IllegalArgumentException("Can't add String vertex with length less than one");
         }
         if (weight <= 0) {
             throw new IllegalArgumentException("Can't add a negative weight edge");
