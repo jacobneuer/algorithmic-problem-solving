@@ -89,6 +89,9 @@ public class ThereAndBackAgain extends ThereAndBackAgainBase {
         }
         this.theDeedHasBeenDone = true;
         this.candidatesTested = new boolean[this.V];
+        if (!this.vertices.containsKey(this.startVertex)) {
+            return;
+        }
         Dijkstra dijkstra = new Dijkstra(this.graph, this.vertices.get(this.startVertex));
         IndexMaxPQ<Double> maxPQ = dijkstra.maxPQ();
         while (!maxPQ.isEmpty() && !candidateFound) {

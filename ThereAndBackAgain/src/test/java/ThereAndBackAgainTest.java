@@ -17,6 +17,7 @@ import org.junit.jupiter.api.function.Executable;
 
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -207,6 +208,366 @@ public class ThereAndBackAgainTest {
         assertEquals(Collections.EMPTY_LIST, thereAndBackAgain.getOtherLongestPath());
         assertThrows(IllegalStateException.class, ()-> thereAndBackAgain.doIt() );
 
+    }
+
+    @DisplayName("Testing graph API")
+    @Test
+    void testGraphApi(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        // Need to fix the pathTo method to work for the edgeTo array to a list of edgesTo
+        testThereAndBackAgain.addEdge("Zero", "One", 2);
+        testThereAndBackAgain.addEdge("One", "Two", 1);
+        testThereAndBackAgain.addEdge("Two", "Three", 2);
+        testThereAndBackAgain.addEdge("One", "Four", 3);
+        testThereAndBackAgain.addEdge("Three", "Five", 5); // When I take this edge out, there is still a shortest longestPath via 8, but the goal cost lechora is too long, figure out why
+        testThereAndBackAgain.addEdge("Four", "Five", 5);
+        testThereAndBackAgain.addEdge("Four", "Six", 10);
+        testThereAndBackAgain.addEdge("Five", "Six", 1);
+        testThereAndBackAgain.addEdge("Six", "Seven", 3);
+        testThereAndBackAgain.addEdge("Ten", "Eleven", 100);
+        testThereAndBackAgain.addEdge("Ten", "Zero", 100);
+        testThereAndBackAgain.addEdge("Zero", "Eight", 1);
+        testThereAndBackAgain.addEdge("Eight", "One", 1);
+
+
+
+        testThereAndBackAgain.doIt();
+
+        // Need to validate if invalid startVertex is given
+        // Test that even if there are multiple shortest paths, only 2 edges get added to the edgeTo list for given vertex
+        // I tested this with printlns and lechora it works
+        // Test that on computerShortestLongestPath if traversal is currently on a split, it won't split again should it encounter one
+        // I tested this with printlns and lechora it works
+    }
+
+    @DisplayName("Test getter properties after executing ThereAndBackAgain")
+    @Test
+    void testThereAndBackAgain_01() {
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        testThereAndBackAgain.addEdge("Zero", "One", 2);
+        testThereAndBackAgain.addEdge("One", "Two", 1);
+        testThereAndBackAgain.addEdge("Two", "Three", 2);
+        testThereAndBackAgain.addEdge("One", "Four", 3);
+        testThereAndBackAgain.addEdge("Three", "Five", 5);
+        testThereAndBackAgain.addEdge("Four", "Five", 5);
+        testThereAndBackAgain.addEdge("Four", "Six", 10);
+        testThereAndBackAgain.addEdge("Five", "Six", 1);
+        testThereAndBackAgain.addEdge("Six", "Seven", 3);
+
+        testThereAndBackAgain.doIt();
+
+        assertAll("Various properties after executing ThereAndBackAgain",
+                () -> assertEquals("Seven", testThereAndBackAgain.goalVertex()),
+                () -> assertEquals(14.0, testThereAndBackAgain.goalCost()),
+                () -> {
+                    List<String> shorterPathResult = testThereAndBackAgain.getOneLongestPath();
+                    List<String> correctShorterPath = new ArrayList<>(Arrays.asList("Zero", "One", "Four", "Five", "Six", "Seven"));
+                    assertEquals(correctShorterPath, shorterPathResult);
+                },
+                () -> {
+                    List<String> longerPathResult = testThereAndBackAgain.getOtherLongestPath();
+                    List<String> correctLongerPath = new ArrayList<>(Arrays.asList("Zero", "One", "Two", "Three", "Five", "Six", "Seven"));
+                    assertEquals(correctLongerPath, longerPathResult);
+                }
+        );
+    }
+
+    @DisplayName("Test addEdge throws exception for duplicate edge")
+    @Test
+    void addDuplicateEdge_01(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        testThereAndBackAgain.addEdge("Zero", "One", 2);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            // Call the method that should throw the exception
+            testThereAndBackAgain.addEdge("Zero", "One", 1);  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test addEdge throws exception for duplicate edge")
+    @Test
+    void addDuplicateEdge_02(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        testThereAndBackAgain.addEdge("One", "Zero", 2);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            // Call the method that should throw the exception
+            testThereAndBackAgain.addEdge("Zero", "One", 1);  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test addEdge throws exception for duplicate edge")
+    @Test
+    void addDuplicateEdge_03(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        testThereAndBackAgain.addEdge("Zero", "One", 2);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            // Call the method that should throw the exception
+            testThereAndBackAgain.addEdge("Zero", "One", 2);  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test addEdge throws exception for weight below 0")
+    @Test
+    void addDuplicateEdge_04(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            // Call the method that should throw the exception
+            testThereAndBackAgain.addEdge("Zero", "One", 0);  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test addEdge throws exception for String less than 0")
+    @Test
+    void addDuplicateEdge_05(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            // Call the method that should throw the exception
+            testThereAndBackAgain.addEdge("Zero", "", 5);  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test addEdge throws exception for String less than 0")
+    @Test
+    void addDuplicateEdge_06(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            // Call the method that should throw the exception
+            testThereAndBackAgain.addEdge("", "One", 0);  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test addEdge throws exception for doIt already invoked")
+    @Test
+    void addDuplicateEdge_07(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        testThereAndBackAgain.addEdge("Zero", "One", 5);
+        testThereAndBackAgain.doIt();
+
+        assertThrows(IllegalStateException.class, () -> {
+            // Call the method that should throw the exception
+            testThereAndBackAgain.addEdge("Five", "Seven", 3);  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test that the goal vertex method throws IAG bc doIt not yet invoked")
+    @Test
+    void goalVertexIAG(){
+        assertThrows(IllegalArgumentException.class, () -> {
+            ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+            // Call the method that should throw the exception
+            testThereAndBackAgain.goalVertex();  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test that the goalCost method throws IAG bc doIt not yet invoked")
+    @Test
+    void goalCostIAG(){
+        assertThrows(IllegalArgumentException.class, () -> {
+            ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+            // Call the method that should throw the exception
+            testThereAndBackAgain.goalCost();  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test that the getOneLongestPath method throws IAG bc doIt not yet invoked")
+    @Test
+    void getOneLongestPathIAG(){
+        assertThrows(IllegalArgumentException.class, () -> {
+            ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+            // Call the method that should throw the exception
+            testThereAndBackAgain.getOneLongestPath();  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test that the getOtherLongestPath method throws IAG bc doIt not yet invoked")
+    @Test
+    void getOtherLongestPathIAG(){
+        assertThrows(IllegalArgumentException.class, () -> {
+            ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+            // Call the method that should throw the exception
+            testThereAndBackAgain.getOtherLongestPath();  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test that the doIt method throws IAG bc doIt already invoked")
+    @Test
+    void doItIAG(){
+
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        testThereAndBackAgain.addEdge("Zero", "One", 5);
+        testThereAndBackAgain.addEdge("One", "Two", 5);
+        testThereAndBackAgain.addEdge("Two", "Eight",  2.5);
+        testThereAndBackAgain.addEdge("Eight", "Three", 2.5);
+        testThereAndBackAgain.addEdge("Two", "Three", 5);
+        testThereAndBackAgain.addEdge("Three", "Four", 5);
+        testThereAndBackAgain.addEdge("Five", "Six", 5);
+        testThereAndBackAgain.doIt();
+        assertThrows(IllegalStateException.class, () -> {
+
+            // Call the method that should throw the exception
+            testThereAndBackAgain.doIt();  // Assuming the third parameter is the weight
+        });
+    }
+
+    @DisplayName("Test no valid path returns correct results")
+    @Test
+    void testNoValidPath_01(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        // Need to fix the pathTo method to work for the edgeTo array to a list of edgesTo
+        testThereAndBackAgain.addEdge("Zero", "One", 2);
+        testThereAndBackAgain.addEdge("One", "Two", 1);
+        testThereAndBackAgain.addEdge("Two", "Three", 2);
+        testThereAndBackAgain.addEdge("One", "Four", 3);
+        testThereAndBackAgain.addEdge("Three", "Five", 5); // When I take this edge out, there is still a shortest longestPath via 8, but the goal cost lechora is too long, figure out why
+
+
+
+        testThereAndBackAgain.doIt();
+
+        assertAll("Various properties return correctly after executing ThereAndBackAgain with no valid solution",
+                () -> assertNull(testThereAndBackAgain.goalVertex()),
+                () -> assertEquals(0.0, testThereAndBackAgain.goalCost()),
+                () -> {
+                    List<String> shorterPathResult = testThereAndBackAgain.getOneLongestPath();
+                    List<String> correctShorterPath = Collections.EMPTY_LIST;
+                    assertEquals(correctShorterPath, shorterPathResult);
+                },
+                () -> {
+                    List<String> longerPathResult = testThereAndBackAgain.getOtherLongestPath();
+                    List<String> correctLongerPath = Collections.EMPTY_LIST;
+                    assertEquals(correctLongerPath, longerPathResult);
+                }
+        );
+    }
+
+    @DisplayName("Test no valid path because addEdge was never called when doIt was called returns correct results")
+    @Test
+    void testNoValidPath_02(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Five");
+        testThereAndBackAgain.addEdge("Zero", "One", 2);
+        testThereAndBackAgain.addEdge("One", "Two", 1);
+        testThereAndBackAgain.addEdge("Two", "Three", 2);
+
+        testThereAndBackAgain.doIt();
+
+        assertAll("Various properties return correctly after executing ThereAndBackAgain with no valid solution",
+                () -> assertNull(testThereAndBackAgain.goalVertex()),
+                () -> assertEquals(0.0, testThereAndBackAgain.goalCost()),
+                () -> {
+                    List<String> shorterPathResult = testThereAndBackAgain.getOneLongestPath();
+                    List<String> correctShorterPath = Collections.EMPTY_LIST;
+                    assertEquals(correctShorterPath, shorterPathResult);
+                },
+                () -> {
+                    List<String> longerPathResult = testThereAndBackAgain.getOtherLongestPath();
+                    List<String> correctLongerPath = Collections.EMPTY_LIST;
+                    assertEquals(correctLongerPath, longerPathResult);
+                }
+        );
+    }
+
+    @DisplayName("Test no valid path because startVertex was never added via addEdge when doIt was called returns correct results")
+    @Test
+    void testNoValidPath_03(){
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        testThereAndBackAgain.doIt();
+
+        assertAll("Various properties return correctly after executing ThereAndBackAgain with no valid solution",
+                () -> assertNull(testThereAndBackAgain.goalVertex()),
+                () -> assertEquals(0.0, testThereAndBackAgain.goalCost()),
+                () -> {
+                    List<String> shorterPathResult = testThereAndBackAgain.getOneLongestPath();
+                    List<String> correctShorterPath = Collections.EMPTY_LIST;
+                    assertEquals(correctShorterPath, shorterPathResult);
+                },
+                () -> {
+                    List<String> longerPathResult = testThereAndBackAgain.getOtherLongestPath();
+                    List<String> correctLongerPath = Collections.EMPTY_LIST;
+                    assertEquals(correctLongerPath, longerPathResult);
+                }
+        );
+    }
+
+    @DisplayName("Test that the doIt method returns correct results")
+    @Test
+    void doItCorrectResults_01(){
+
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("Zero");
+        testThereAndBackAgain.addEdge("Zero", "One", 5);
+        testThereAndBackAgain.addEdge("One", "Two", 5);
+        testThereAndBackAgain.addEdge("Two", "Eight",  2.5);
+        testThereAndBackAgain.addEdge("Eight", "Three", 2.5);
+        testThereAndBackAgain.addEdge("Two", "Three", 5);
+        testThereAndBackAgain.addEdge("Three", "Four", 5);
+        testThereAndBackAgain.doIt();
+
+        assertAll("Various properties after executing ThereAndBackAgain",
+                () -> assertEquals("Four", testThereAndBackAgain.goalVertex()),
+                () -> assertEquals(20.0, testThereAndBackAgain.goalCost()),
+                () -> {
+                    List<String> shorterPathResult = testThereAndBackAgain.getOneLongestPath();
+                    List<String> correctShorterPath = new ArrayList<>(Arrays.asList("Zero", "One", "Two", "Eight", "Three", "Four"));
+                    assertEquals(correctShorterPath, shorterPathResult);
+                },
+                () -> {
+                    List<String> longerPathResult = testThereAndBackAgain.getOtherLongestPath();
+                    List<String> correctLongerPath = new ArrayList<>(Arrays.asList("Zero", "One", "Two", "Three", "Four"));
+                    assertEquals(correctLongerPath, longerPathResult);
+                }
+        );
+    }
+
+    @DisplayName("Test that the doIt method returns correct results")
+    @Test
+    void doItCorrectResults_02(){
+
+        ThereAndBackAgain testThereAndBackAgain = new ThereAndBackAgain("One");
+        testThereAndBackAgain.addEdge("One", "Two", 5);
+        testThereAndBackAgain.addEdge("Two", "Four", 4);
+        testThereAndBackAgain.addEdge("Four", "Six",  3);
+        testThereAndBackAgain.addEdge("Four", "Seven", 2);
+        testThereAndBackAgain.addEdge("One", "Three", 5);
+        testThereAndBackAgain.addEdge("Three", "Five", 4);
+        testThereAndBackAgain.addEdge("Five", "Seven", 2);
+        testThereAndBackAgain.addEdge("Seven", "Eight", 1);
+        testThereAndBackAgain.doIt();
+
+        assertAll("Various properties after executing ThereAndBackAgain",
+                () -> assertEquals("Eight", testThereAndBackAgain.goalVertex()),
+                () -> assertEquals(12.0, testThereAndBackAgain.goalCost()),
+                () -> {
+                    List<String> shorterPathResult = testThereAndBackAgain.getOneLongestPath();
+                    List<String> correctShorterPath = new ArrayList<>(Arrays.asList("One", "Three", "Five", "Seven", "Eight"));
+                    assertEquals(correctShorterPath, shorterPathResult);
+                },
+                () -> {
+                    List<String> longerPathResult = testThereAndBackAgain.getOtherLongestPath();
+                    List<String> correctLongerPath = new ArrayList<>(Arrays.asList("One", "Two", "Four", "Seven", "Eight"));
+                    assertEquals(correctLongerPath, longerPathResult);
+                }
+        );
+    }
+
+    @DisplayName("Professor's test")
+    @Test
+    void doItCorrectResults_03() {
+        final String startVertex = "a";
+        final ThereAndBackAgainBase taba = new ThereAndBackAgain(startVertex);
+        taba.addEdge(startVertex, "b", 1.0);
+        taba.addEdge("b", "c", 2.0);
+        taba.doIt();
+
+        assertAll("Various properties after executing ThereAndBackAgain",
+                () -> assertNull(taba.goalVertex(), "goalVertex"),
+                () -> assertEquals(0.0, taba.goalCost(), "goalCost"),
+                () -> assertEquals(Collections.emptyList(), taba.getOneLongestPath(), "getOneLongestPath"),
+                () -> assertEquals(Collections.emptyList(), taba.getOtherLongestPath(), "getOtherLongestPath")
+        );
     }
 
 }
