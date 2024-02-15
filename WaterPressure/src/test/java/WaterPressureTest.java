@@ -43,4 +43,35 @@ public class WaterPressureTest {
         wp.addSecondInputPump("8");
         assertEquals(3.0, wp.minAmount());
     }
+    @DisplayName("Test Scale")
+    @Test
+    public void testTwo() {
+        WaterPressureBase wp = new WaterPressure("a");
+        for (int i = 0; i < 1000000; i++) {
+            String pumpName = "pump" + i;
+            wp.addBlockage("a", pumpName, 1.0);
+        }
+        assertEquals(1.0, wp.minAmount());
+    }
+    @DisplayName("Test No Solution")
+    @Test
+    public void testThree() {
+        WaterPressure wp = new WaterPressure("0");
+        wp.addBlockage("0", "1", 1);
+        wp.addBlockage("0", "3", 3);
+        wp.addBlockage("0", "4", 2);
+        wp.addBlockage("1", "2", 1);
+        wp.addBlockage("2", "3", 2);
+        wp.addBlockage("2", "6", 2);
+        wp.addBlockage("3", "4", 1);
+        wp.addBlockage("4", "5", 2);
+        wp.addBlockage("5", "3", 6);
+        wp.addBlockage("5", "7", 2);
+        wp.addBlockage("6", "7", 3);
+        //wp.addBlockage("7", "8", 4);
+        wp.addBlockage("8", "9", 3);
+        assertEquals(-1.0, wp.minAmount());
+        wp.addSecondInputPump("2");
+        assertEquals(-1.0, wp.minAmount());
+    }
 }

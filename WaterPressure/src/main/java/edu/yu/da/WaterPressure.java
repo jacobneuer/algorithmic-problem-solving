@@ -120,9 +120,15 @@ public class WaterPressure extends WaterPressureBase{
 
     @Override
     public double minAmount() {
+        if (!this.vertices.containsKey(this.initialInputPump)) {
+            throw new IllegalStateException("Initial Pump not contained in graph");
+        }
+        else {
+            this.distTo.put(this.vertices.get(this.initialInputPump), 0.0);
+        }
         this.alreadyAskedForMinAmount = true;
         this.minAmount = -1.0;
-        if (this.edgeTo.size() != this.V - 1) {
+        if (this.distTo.size() != this.V) {
             return this.minAmount;
         }
         for (Double d: this.distTo.values()) {
