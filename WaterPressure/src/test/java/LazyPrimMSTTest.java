@@ -52,9 +52,13 @@ public class LazyPrimMSTTest {
         graph.addEdge(e12);
         DirectedEdge e13 = new DirectedEdge(8, 9, 3);
         graph.addEdge(e13);
-        LazyPrimMST prim = new LazyPrimMST(graph);
+        LazyPrimMST prim = new LazyPrimMST();
+        prim.setGraph(graph);
+        prim.setInitialVertex(0);
+        prim.runPrim();
+        System.out.println(prim.completeTree());
         System.out.println(prim.edges());
-        System.out.println(prim.weight());
+        System.out.println(prim.getMaxWeight());
     }
 
     @DisplayName("Edge Case Prim")
@@ -67,9 +71,13 @@ public class LazyPrimMSTTest {
         graph.addEdge(e2);
         DirectedEdge e3 = new DirectedEdge(1, 2, 1);
         graph.addEdge(e3);
-        LazyPrimMST prim = new LazyPrimMST(graph);
+        LazyPrimMST prim = new LazyPrimMST();
+        prim.setGraph(graph);
+        prim.setInitialVertex(0);
+        prim.runPrim();
+        System.out.println(prim.completeTree());
+        System.out.println(prim.getMaxWeight());
         System.out.println(prim.edges());
-        System.out.println(prim.weight());
     }
 
     @DisplayName("Graph Cannot Form Tree From Start Vertex")
@@ -80,8 +88,56 @@ public class LazyPrimMSTTest {
         graph.addEdge(e1);
         DirectedEdge e2 = new DirectedEdge(2, 1, 2);
         graph.addEdge(e2);
-        LazyPrimMST prim = new LazyPrimMST(graph);
+        LazyPrimMST prim = new LazyPrimMST();
+        prim.setGraph(graph);
+        prim.setInitialVertex(0);
+        prim.runPrim();
+        System.out.println(prim.completeTree());
         System.out.println(prim.edges());
         System.out.println(prim.weight());
+    }
+
+    @DisplayName("Graph That Has Multiple Trees")
+    @Test
+    public void testFour() {
+        DynamicVertexEdgeWeightedDigraph graph = new DynamicVertexEdgeWeightedDigraph();
+        DirectedEdge e1 = new DirectedEdge(0, 1, 4);
+        graph.addEdge(e1);
+        DirectedEdge e2 = new DirectedEdge(2, 3, 2);
+        graph.addEdge(e2);
+        LazyPrimMST prim = new LazyPrimMST();
+        prim.setGraph(graph);
+        prim.setInitialVertex(0);
+        prim.runPrim();
+        System.out.println(prim.completeTree());
+        System.out.println(prim.edges());
+        System.out.println(prim.weight());
+    }
+
+    @DisplayName("Test Prim With Cycle")
+    @Test
+    public void testFive() {
+        DynamicVertexEdgeWeightedDigraph graph = new DynamicVertexEdgeWeightedDigraph();
+        DirectedEdge e1 = new DirectedEdge(0, 1, 3);
+        graph.addEdge(e1);
+        DirectedEdge e2 = new DirectedEdge(1, 2, 5);
+        graph.addEdge(e2);
+        DirectedEdge e3 = new DirectedEdge(2, 1, 1);
+        graph.addEdge(e3);
+        DirectedEdge e4 = new DirectedEdge(2, 3, 100);
+        graph.addEdge(e4);
+        DirectedEdge e5 = new DirectedEdge(3, 4, 3);
+        graph.addEdge(e5);
+        DirectedEdge e6 = new DirectedEdge(4, 5, 4);
+        graph.addEdge(e6);
+        DirectedEdge e7 = new DirectedEdge(5, 3, 2);
+        graph.addEdge(e7);
+        LazyPrimMST prim = new LazyPrimMST();
+        prim.setGraph(graph);
+        prim.setInitialVertex(0);
+        prim.runPrim();
+        System.out.println(prim.completeTree());
+        System.out.println(prim.getMaxWeight());
+        System.out.println(prim.edges());
     }
 }

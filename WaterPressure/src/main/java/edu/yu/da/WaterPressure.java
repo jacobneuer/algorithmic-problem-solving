@@ -4,28 +4,27 @@ import java.awt.*;
 import java.util.*;
 
 public class WaterPressure extends WaterPressureBase{
+
     int V;
-    Map<Integer, Set<Integer>> allEdges;
-    Map<Integer, Integer> edgeTo;
-    public Map<Integer, Double> distTo;
     Map<String, Integer> vertices;
     String initialInputPump;
     String secondInputPump;
     boolean alreadyAskedForMinAmount;
     double minAmount;
+    DynamicVertexEdgeWeightedDigraph graph;
+    LazyPrimMST prim;
 
     public WaterPressure(String initialInputPump) {
         super(initialInputPump);
         if (initialInputPump == null || initialInputPump.length() < 1) {
             throw new IllegalArgumentException("Initial Input Pump Length Cannot Be Less Than One");
         }
-        this.allEdges = new HashMap<>();
-        this.edgeTo = new HashMap<>();
-        this.distTo = new HashMap<>();
+        graph = new DynamicVertexEdgeWeightedDigraph();
         this.vertices = new HashMap<>();
         this.initialInputPump = initialInputPump;
         this.secondInputPump = null;
         this.minAmount = -1.0;
+        prim = new LazyPrimMST();
     }
 
     @Override
@@ -37,8 +36,7 @@ public class WaterPressure extends WaterPressureBase{
             throw new IllegalArgumentException("Second Input Pump Must Already be Contained in the Graph");
         }
         int indexOfSecondPump = this.vertices.get(secondInputPump);
-        //Update W vertex if it was contained in the graph
-        this.distTo.put(indexOfSecondPump, 0.0);
+        prim.setSecondVertex(indexOfSecondPump);
     }
 
     @Override
@@ -55,6 +53,7 @@ public class WaterPressure extends WaterPressureBase{
         if (this.alreadyAskedForMinAmount) {
             throw new IllegalStateException("minAmount() has already been invoked");
         }
+
         int vertexV;
         int vertexW;
 
@@ -64,28 +63,12 @@ public class WaterPressure extends WaterPressureBase{
         vertexW = p.y;
 
         //If edge was already added between the two vertices, throw an exception
-        if (this.allEdges.containsKey(vertexW) && this.allEdges.get(vertexW).contains(vertexV)) {
-            throw new IllegalArgumentException("There already exists an edge between these two vertices");
-        }
-        if (this.allEdges.containsKey(vertexV) && this.allEdges.get(vertexV).contains(vertexW)) {
+        if (graph.connectingVertices(vertexV).contains(vertexW)) {
             throw new IllegalArgumentException("There already exists an edge between these two vertices");
         }
 
-        //Add edge
-        Set<Integer> set;
-        if (!this.allEdges.containsKey(vertexW)) {
-            set = new HashSet<>();
-        } else {
-            set = this.allEdges.get(vertexW);
-        }
-        set.add(vertexV);
-        this.allEdges.put(vertexW, set);
-
-        //Update W vertex if it was contained in the graph
-        if (this.distTo.get(vertexW) > blockage) {
-            this.distTo.put(vertexW, blockage);
-            this.edgeTo.put(vertexW, vertexV);
-        }
+        DirectedEdge e = new DirectedEdge(vertexV, vertexW, blockage);
+        graph.addEdge(e);
 
     }
 
@@ -106,9 +89,6 @@ public class WaterPressure extends WaterPressureBase{
         if (!this.vertices.containsKey(w)) {
             vertexW = V++;
             this.vertices.put(w, vertexW);
-            //Keep track of distance
-            this.distTo.put(vertexW, blockage);
-            this.edgeTo.put(vertexW, vertexV);
         } else {
             vertexW = this.vertices.get(w);
         }
@@ -123,19 +103,12 @@ public class WaterPressure extends WaterPressureBase{
         if (!this.vertices.containsKey(this.initialInputPump)) {
             throw new IllegalStateException("Initial Pump not contained in graph");
         }
-        else {
-            this.distTo.put(this.vertices.get(this.initialInputPump), 0.0);
+        int indexOfFirstPump = this.vertices.get(this.initialInputPump);
+        prim.setInitialVertex(indexOfFirstPump);
+        prim.runPrim();
+        if (prim.completeTree()) {
+            return prim.getMaxWeight();
         }
-        this.alreadyAskedForMinAmount = true;
-        this.minAmount = -1.0;
-        if (this.distTo.size() != this.V) {
-            return this.minAmount;
-        }
-        for (Double d: this.distTo.values()) {
-            if (d > this.minAmount) {
-                this.minAmount = d;
-            }
-        }
-        return this.minAmount;
+        return -1.0;
     }
 }

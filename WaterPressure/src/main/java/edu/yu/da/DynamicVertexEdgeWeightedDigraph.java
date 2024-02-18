@@ -8,11 +8,13 @@ public class DynamicVertexEdgeWeightedDigraph {
 
     private int E;
     private Map<Integer, ArrayList<DirectedEdge>> adj;
+    private Map<Integer, HashSet<Integer>> verticesConnected;
     private Map<Integer, Integer> inDegree;
 
     public DynamicVertexEdgeWeightedDigraph() {
         this.E = 0;
-        adj = new HashMap<Integer, ArrayList<DirectedEdge>>();
+        adj = new HashMap<>();
+        verticesConnected = new HashMap<>();
         inDegree = new HashMap<Integer, Integer>();
     }
 
@@ -30,13 +32,19 @@ public class DynamicVertexEdgeWeightedDigraph {
         if (adj.containsKey(v)) {
             ArrayList<DirectedEdge> list = adj.get(v);
             list.add(e);
+            HashSet<Integer> set = verticesConnected.get(v);
+            set.add(w);
         }
         else {
             ArrayList<DirectedEdge> list = new ArrayList<>();
             list.add(e);
             adj.put(v, list);
+            HashSet<Integer> set = new HashSet<>();
+            set.add(w);
+            verticesConnected.put(v, set);
         }
         adj.putIfAbsent(w, new ArrayList<>());
+        verticesConnected.putIfAbsent(w, new HashSet<>());
         if (inDegree.containsKey(w)) {
             inDegree.put(w, inDegree.get(w) + 1);
         }
@@ -48,6 +56,10 @@ public class DynamicVertexEdgeWeightedDigraph {
 
     public Iterable<DirectedEdge> adj(int v) {
         return adj.get(v);
+    }
+
+    public Set<Integer> connectingVertices(int v) {
+        return verticesConnected.get(v);
     }
 
     public int outdegree(int v) {

@@ -14,10 +14,6 @@ Example Tests:
         import org.junit.jupiter.api.DisplayName;
         import org.junit.jupiter.api.*;
 
-        import java.util.Collections;
-        import java.util.Map;
-
-        import static org.junit.jupiter.api.Assertions.*;
         import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class WaterPressureTest {
@@ -25,7 +21,7 @@ public class WaterPressureTest {
     @DisplayName("Test Water Pressure")
     @Test
     public void testOne() {
-        WaterPressure wp = new WaterPressure("0");
+        OldWaterPressure wp = new OldWaterPressure("0");
         wp.addBlockage("0", "1", 1);
         wp.addBlockage("0", "3", 3);
         wp.addBlockage("0", "4", 2);
@@ -46,7 +42,7 @@ public class WaterPressureTest {
     @DisplayName("Test Scale")
     @Test
     public void testTwo() {
-        WaterPressureBase wp = new WaterPressure("a");
+        WaterPressureBase wp = new OldWaterPressure("a");
         for (int i = 0; i < 1000000; i++) {
             String pumpName = "pump" + i;
             wp.addBlockage("a", pumpName, 1.0);
@@ -56,7 +52,7 @@ public class WaterPressureTest {
     @DisplayName("Test No Solution")
     @Test
     public void testThree() {
-        WaterPressure wp = new WaterPressure("0");
+        OldWaterPressure wp = new OldWaterPressure("0");
         wp.addBlockage("0", "1", 1);
         wp.addBlockage("0", "3", 3);
         wp.addBlockage("0", "4", 2);
