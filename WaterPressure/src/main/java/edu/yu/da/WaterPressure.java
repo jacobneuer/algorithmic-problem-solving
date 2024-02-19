@@ -7,6 +7,7 @@ public class WaterPressure extends WaterPressureBase{
 
     int V;
     Map<String, Integer> vertices;
+    int numberOfEdges;
     String initialInputPump;
     String secondInputPump;
     boolean alreadyAskedForMinAmount;
@@ -19,12 +20,13 @@ public class WaterPressure extends WaterPressureBase{
         if (initialInputPump == null || initialInputPump.length() < 1) {
             throw new IllegalArgumentException("Initial Input Pump Length Cannot Be Less Than One");
         }
-        graph = new DynamicVertexEdgeWeightedDigraph();
+        this.graph = new DynamicVertexEdgeWeightedDigraph();
         this.vertices = new HashMap<>();
         this.initialInputPump = initialInputPump;
         this.secondInputPump = null;
         this.minAmount = -1.0;
-        prim = new LazyPrimMST();
+        this.prim = new LazyPrimMST();
+        this.numberOfEdges = 0;
     }
 
     @Override
@@ -35,6 +37,10 @@ public class WaterPressure extends WaterPressureBase{
         if (!this.vertices.containsKey(secondInputPump)) {
             throw new IllegalArgumentException("Second Input Pump Must Already be Contained in the Graph");
         }
+        if (secondInputPump.equals(this.initialInputPump)) {
+            throw new IllegalArgumentException("Second Input Pump Must Be Different From Original Input Pump");
+        }
+        this.secondInputPump = secondInputPump;
         int indexOfSecondPump = this.vertices.get(secondInputPump);
         prim.setSecondVertex(indexOfSecondPump);
     }
@@ -63,12 +69,13 @@ public class WaterPressure extends WaterPressureBase{
         vertexW = p.y;
 
         //If edge was already added between the two vertices, throw an exception
-        if (graph.connectingVertices(vertexV).contains(vertexW)) {
+        if (graph.connectingVertices(vertexV) != null && graph.connectingVertices(vertexV).contains(vertexW)) {
             throw new IllegalArgumentException("There already exists an edge between these two vertices");
         }
 
         DirectedEdge e = new DirectedEdge(vertexV, vertexW, blockage);
         graph.addEdge(e);
+        this.numberOfEdges++;
 
     }
 
@@ -100,11 +107,18 @@ public class WaterPressure extends WaterPressureBase{
 
     @Override
     public double minAmount() {
-        if (!this.vertices.containsKey(this.initialInputPump)) {
-            throw new IllegalStateException("Initial Pump not contained in graph");
+        this.alreadyAskedForMinAmount = true;
+        if (this.numberOfEdges == 0) {
+            return 0;
         }
-        int indexOfFirstPump = this.vertices.get(this.initialInputPump);
-        prim.setInitialVertex(indexOfFirstPump);
+        if (!this.vertices.containsKey(this.initialInputPump) && !this.vertices.containsKey(secondInputPump)) {
+            return -1;
+        }
+        this.prim.setGraph(this.graph);
+        if (this.vertices.containsKey(this.initialInputPump)) {
+            int indexOfFirstPump = this.vertices.get(this.initialInputPump);
+            prim.setInitialVertex(indexOfFirstPump);
+        }
         prim.runPrim();
         if (prim.completeTree()) {
             return prim.getMaxWeight();

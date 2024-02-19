@@ -48,8 +48,13 @@ public class LazyPrimMST {
 
     // run Prim's algorithm
     private void prim(DynamicVertexEdgeWeightedDigraph G, int s) {
-        scan(G, s);
-        verticesReached++;
+        verticesReached = 0;
+        maxWeight = 0;
+        mst.clear();
+        if (s != -1) {
+            scan(G, s);
+            verticesReached++;
+        }
         if (secondVertex != -1) {
             scan(G, secondVertex);
             verticesReached++;
