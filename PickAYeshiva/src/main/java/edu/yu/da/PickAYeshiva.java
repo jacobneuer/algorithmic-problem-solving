@@ -19,6 +19,11 @@ public class PickAYeshiva extends PickAYeshivaBase {
         if (facultyRatioRankings.length != cookingRankings.length) {
             throw new IllegalArgumentException("Arrays must be the same length");
         }
+        if (facultyRatioRankings.length == 0) {
+            this.finalCookingRatings = new double[0];
+            this.finalFacultyRatioRatings = new double[0];
+            return;
+        }
 
         this.finalPoints = new HashSet<>();
         this.allPoints = new Yeshiva[facultyRatioRankings.length];
