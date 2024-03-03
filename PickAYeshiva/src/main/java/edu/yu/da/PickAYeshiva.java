@@ -7,9 +7,18 @@ public class PickAYeshiva extends PickAYeshivaBase {
     HashSet<Yeshiva> finalPoints;
     Yeshiva[] allPoints;
     double largerTotalPoint;
+    double[] finalFacultyRatioRatings;
+    double[] finalCookingRatings;
 
     public PickAYeshiva(double[] facultyRatioRankings, double[] cookingRankings) {
         super(facultyRatioRankings, cookingRankings);
+
+        if (facultyRatioRankings == null || cookingRankings == null) {
+            throw new IllegalArgumentException("Can't have null arrays");
+        }
+        if (facultyRatioRankings.length != cookingRankings.length) {
+            throw new IllegalArgumentException("Arrays must be the same length");
+        }
 
         this.finalPoints = new HashSet<>();
         this.allPoints = new Yeshiva[facultyRatioRankings.length];
@@ -44,6 +53,23 @@ public class PickAYeshiva extends PickAYeshivaBase {
 
         //Find the rest of the Yeshivot via divide and conquer
         this.finalPoints = getRidOfYeshivot(0, this.allPoints.length - 1);
+
+        //Fill in the faculty-ratio solution
+        this.finalFacultyRatioRatings = new double[this.finalPoints.size()];
+        int counter = 0;
+        for (Yeshiva y: this.finalPoints) {
+            this.finalFacultyRatioRatings[counter] = y.facultyRatio;
+            counter++;
+        }
+
+        //Fill in the cooking rating solution
+        this.finalCookingRatings = new double[this.finalPoints.size()];
+        counter = 0;
+        for (Yeshiva y: this.finalPoints) {
+            this.finalCookingRatings[counter] = y.cookingRanking;
+            counter++;
+        }
+
     }
 
     public HashSet<Yeshiva> getRidOfYeshivot(int start, int end) {
@@ -104,24 +130,12 @@ public class PickAYeshiva extends PickAYeshivaBase {
 
     @Override
     public double[] getFacultyRatioRankings() {
-        double[] facultyRatioRankings = new double[this.finalPoints.size()];
-        int counter = 0;
-        for (Yeshiva y: this.finalPoints) {
-            facultyRatioRankings[counter] = y.facultyRatio;
-            counter++;
-        }
-        return facultyRatioRankings;
+        return this.finalFacultyRatioRatings;
     }
 
     @Override
     public double[] getCookingRankings() {
-        double[] cookingRankings = new double[this.finalPoints.size()];
-        int counter = 0;
-        for (Yeshiva y: this.finalPoints) {
-            cookingRankings[counter] = y.cookingRanking;
-            counter++;
-        }
-        return cookingRankings;
+        return this.finalCookingRatings;
     }
 }
 
