@@ -29,45 +29,61 @@ public class PickAYeshiva extends PickAYeshivaBase {
 
         for (int i = 0; i < facultyRatioRankings.length; i++) {
             this.allPoints[i] = new Yeshiva(facultyRatioRankings[i], cookingRankings[i]);
-            if (facultyRatioRankings[i] > largestFaculty) {
-                largestFaculty = facultyRatioRankings[i];
-                largestFacultyIndex = i;
+            if (facultyRatioRankings[i] >= largestFaculty) {
+                if (facultyRatioRankings[i] == largestFaculty && cookingRankings[i] > largestCooking) {
+                    largestFaculty = facultyRatioRankings[i];
+                    largestFacultyIndex = i;
+                }
+                else {
+                    largestFaculty = facultyRatioRankings[i];
+                    largestFacultyIndex = i;
+                }
             }
-            if (cookingRankings[i] > largestCooking) {
-                largestCooking = cookingRankings[i];
-                largestCookingIndex = i;
+            if (cookingRankings[i] >= largestCooking) {
+                if (cookingRankings[i] == largestCooking && facultyRatioRankings[i] > largestFaculty) {
+                    largestCooking = cookingRankings[i];
+                    largestCookingIndex = i;
+                }
+                else {
+                    largestCooking = cookingRankings[i];
+                    largestCookingIndex = i;
+                }
             }
         }
 
         //Add the extremities to the list automatically and store the larger point total
         Yeshiva largestFacultyYeshiva = new Yeshiva(facultyRatioRankings[largestFacultyIndex], cookingRankings[largestFacultyIndex]);
-        this.finalPoints.add(largestFacultyYeshiva);
         this.largerTotalPoint = largestFacultyYeshiva.getTotalPoints();
-        if (largestFacultyIndex != largestCookingIndex) {
-            Yeshiva bestCookingYeshiva = new Yeshiva(facultyRatioRankings[largestCookingIndex], cookingRankings[largestCookingIndex]);
-            this.finalPoints.add(bestCookingYeshiva);
-            if (bestCookingYeshiva.getTotalPoints() > this.largerTotalPoint) {
-                this.largerTotalPoint = bestCookingYeshiva.getTotalPoints();
-            }
+        Yeshiva bestCookingYeshiva = new Yeshiva(facultyRatioRankings[largestCookingIndex], cookingRankings[largestCookingIndex]);
+        if (bestCookingYeshiva.getTotalPoints() > this.largerTotalPoint) {
+            this.largerTotalPoint = bestCookingYeshiva.getTotalPoints();
+        }
+
+        //Don't run the algorithm if one yeshiva has the best faculty and cooking
+        if (largestFacultyIndex == largestCookingIndex || largestFacultyYeshiva.cookingRanking == bestCookingYeshiva.cookingRanking) {
+            this.finalFacultyRatioRatings = new double[]{largestFacultyYeshiva.facultyRatio};
+            this.finalCookingRatings = new double[]{largestFacultyYeshiva.cookingRanking};
         }
 
         //Find the rest of the Yeshivot via divide and conquer
-        this.finalPoints = getRidOfYeshivot(0, this.allPoints.length - 1);
+        else {
+            this.finalPoints = getRidOfYeshivot(0, this.allPoints.length - 1);
 
-        //Fill in the faculty-ratio solution
-        this.finalFacultyRatioRatings = new double[this.finalPoints.size()];
-        int counter = 0;
-        for (Yeshiva y: this.finalPoints) {
-            this.finalFacultyRatioRatings[counter] = y.facultyRatio;
-            counter++;
-        }
+            //Fill in the faculty-ratio solution
+            this.finalFacultyRatioRatings = new double[this.finalPoints.size()];
+            int counter = 0;
+            for (Yeshiva y: this.finalPoints) {
+                this.finalFacultyRatioRatings[counter] = y.facultyRatio;
+                counter++;
+            }
 
-        //Fill in the cooking rating solution
-        this.finalCookingRatings = new double[this.finalPoints.size()];
-        counter = 0;
-        for (Yeshiva y: this.finalPoints) {
-            this.finalCookingRatings[counter] = y.cookingRanking;
-            counter++;
+            //Fill in the cooking rating solution
+            this.finalCookingRatings = new double[this.finalPoints.size()];
+            counter = 0;
+            for (Yeshiva y: this.finalPoints) {
+                this.finalCookingRatings[counter] = y.cookingRanking;
+                counter++;
+            }
         }
 
     }

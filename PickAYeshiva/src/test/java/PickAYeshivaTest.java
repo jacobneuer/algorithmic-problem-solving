@@ -30,4 +30,14 @@ public class PickAYeshivaTest {
         System.out.println(Arrays.toString(yeshivaSelector.getFacultyRatioRankings()));
     }
 
+    @DisplayName("Eliminates Definitely Bad Yeshivas")
+    @Test
+    public void testTwo() {
+        double[] facultyRatios =   {1, 4, 5};
+        double[] cookingRankings = {4, 1, 2};
+        PickAYeshiva yeshivaSelector = new PickAYeshiva(facultyRatios, cookingRankings);
+        System.out.println(Arrays.toString(yeshivaSelector.getFacultyRatioRankings()));
+        System.out.println(Arrays.toString(yeshivaSelector.getCookingRankings()));
+    }
+
 }
