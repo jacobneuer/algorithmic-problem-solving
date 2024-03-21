@@ -43,6 +43,8 @@ public class SpheresOfInfluence extends SpheresOfInfluenceBase {
         }
         //Radius does not reach the outside of "box"
         if (radius < (double) this.maxStrength/2) {
+            this.ids.add(id);
+            this.coordinates.add(xValue + "," + radius);
             return;
         }
 
