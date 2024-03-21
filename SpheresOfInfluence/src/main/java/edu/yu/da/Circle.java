@@ -5,17 +5,19 @@ public class Circle implements Comparable<Circle> {
     String id;
     int xValue;
     int radius;
-    int maxStrength;
+    double geometryNumber;
     double leftIntercept;
     double rightIntercept;
 
-    public Circle (String id, int xValue, int radius, int maxStrength) {
+    public Circle (String id, int xValue, int radius, double geometryNumber) {
         this.id = id;
         this.xValue = xValue;
         this.radius = radius;
-        this.maxStrength = maxStrength;
-        this.leftIntercept = -Math.sqrt((radius*radius) - (maxStrength - ((double) maxStrength/2))) + xValue;
-        this.rightIntercept = Math.sqrt((radius*radius) - (maxStrength - ((double) maxStrength/2))) + xValue;
+        this.geometryNumber = geometryNumber;
+        double sqrt = Math.sqrt((radius * radius) - geometryNumber);
+        this.leftIntercept = -sqrt + xValue;
+        this.rightIntercept = sqrt + xValue;
+
     }
 
     public double leftIntercept() {

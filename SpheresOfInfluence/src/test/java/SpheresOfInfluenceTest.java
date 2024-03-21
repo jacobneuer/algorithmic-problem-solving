@@ -10,6 +10,7 @@ Example Tests:
         disable test - @Disabled/@Disabled("Why Disabled")
 */
 
+import java.util.*;
 import edu.yu.da.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.*;
@@ -21,7 +22,18 @@ public class SpheresOfInfluenceTest {
     @DisplayName("Test the Spheres of Influence")
     @Test
     public void testOne() {
-        SpheresOfInfluence s = new SpheresOfInfluence(3, 4);
+        SpheresOfInfluence s = new SpheresOfInfluence(4, 10);
+        s.addInfluencer("D", 0, 7);
+        s.addInfluencer("C", 1, 5);
+        s.addInfluencer("Q", 2, 6);
+        s.addInfluencer("A", 3, 2);
+        s.addInfluencer("S", 5, 3);
+        s.addInfluencer("M", 7, 3);
+        s.addInfluencer("B", 9, 3);
+        List<String> influencers = s.getMinimalCoverageInfluencers();
+        for (String string: influencers) {
+            System.out.println(string);
+        }
     }
 
 }

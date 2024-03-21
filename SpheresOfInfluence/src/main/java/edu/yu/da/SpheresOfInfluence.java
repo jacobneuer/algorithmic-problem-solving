@@ -9,6 +9,7 @@ public class SpheresOfInfluence extends SpheresOfInfluenceBase {
     HashSet<String> ids;
     HashSet<String> coordinates;
     List<Circle> circles;
+    double geometryNumber;
 
     public SpheresOfInfluence(int maxStrength, int maxRight) {
         super(maxStrength, maxRight);
@@ -20,6 +21,7 @@ public class SpheresOfInfluence extends SpheresOfInfluenceBase {
         this.maxStrength = maxStrength;
         this.maxRight = maxRight;
         this.circles = new ArrayList<>();
+        this.geometryNumber = (maxStrength - ((double) maxStrength/2)) * (maxStrength - ((double) maxStrength/2));
     }
 
     @Override
@@ -44,7 +46,7 @@ public class SpheresOfInfluence extends SpheresOfInfluenceBase {
             return;
         }
 
-        Circle c = new Circle(id, xValue, radius, this.maxStrength);
+        Circle c = new Circle(id, xValue, radius, this.geometryNumber);
         this.circles.add(c);
 
         //Keep track of this "influencer"
@@ -73,7 +75,8 @@ public class SpheresOfInfluence extends SpheresOfInfluenceBase {
                 currentStrongestIndex = -1;
             }
             else if (this.circles.get(i).rightIntercept > this.maxRight) {
-                solution.add(this.circles.get(currentStrongestIndex).id);
+                solution.add(this.circles.get(i).id);
+                Collections.sort(solution);
                 return solution;
             }
             else if (this.circles.get(i).rightIntercept > currentStrongestRight) {
