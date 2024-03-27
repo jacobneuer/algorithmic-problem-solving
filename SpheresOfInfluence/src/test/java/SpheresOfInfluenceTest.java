@@ -11,7 +11,8 @@ Example Tests:
 */
 
 import java.util.*;
-import edu.yu.da.*;
+
+import edu.yu.da.SpheresOfInfluence;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.*;
 
