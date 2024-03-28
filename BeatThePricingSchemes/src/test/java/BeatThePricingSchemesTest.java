@@ -28,7 +28,7 @@ public class BeatThePricingSchemesTest {
         btps.addPricingScheme(5.75, 5);
         btps.addPricingScheme(7.50, 2);
         btps.addPricingScheme(10.00, 7);
-        System.out.println(btps.howToSum(105));
+
     }
 
 }

@@ -6,6 +6,7 @@ public class BeatThePricingSchemes extends BeatThePricingSchemesBase {
 
     HashMap<Integer, Double> schemes;
     List<Integer>[] memoization;
+    List<Integer> cheapestCombination;
 
     public BeatThePricingSchemes(double unitPrice) {
         super(unitPrice);
@@ -14,6 +15,7 @@ public class BeatThePricingSchemes extends BeatThePricingSchemesBase {
         this.schemes.put(1, unitPrice);
 
         this.memoization = new ArrayList[100];
+        this.cheapestCombination = new ArrayList<>();
     }
 
     @Override
@@ -27,30 +29,43 @@ public class BeatThePricingSchemes extends BeatThePricingSchemesBase {
     @Override
     public double cheapestPrice(int threshold) {
         if (threshold <= 0 || threshold > 100) throw new IllegalArgumentException("Threshold must be between 1 and 100");
-        return 0;
+        this.cheapestCombination = cheapestSum(threshold);
+        return getTotalPrice(this.cheapestCombination);
     }
 
     @Override
     public List<Integer> optimalDecisions() {
-        return null;
+        return this.cheapestCombination;
     }
 
-    public List<Integer> howToSum(int sum) {
-        if (sum < 0) return null;
+    private List<Integer> cheapestSum(int sum) {
+        if (sum <= 0) return new ArrayList<>();
         if (this.memoization[sum] != null) return this.memoization[sum];
-        if (sum == 0) return new ArrayList<>();
+
+        List<Integer> optimalSum = null;
 
         for (Integer i: this.schemes.keySet()) {
             int remainder = sum - i;
-            List<Integer> result = howToSum(remainder);
+            List<Integer> result = cheapestSum(remainder);
             if (result != null) {
-                result.add(i);
-                this.memoization[sum] = result;
-                return result;
+                List<Integer> newResult = new ArrayList<>(result);
+                newResult.add(i);
+                if (optimalSum == null || getTotalPrice(newResult) < getTotalPrice(optimalSum)) {
+                    optimalSum = newResult;
+               }
             }
         }
 
-        return null;
+        this.memoization[sum] = optimalSum;
+        return optimalSum;
+    }
+
+    private double getTotalPrice(List<Integer> combination) {
+        double totalPrice = 0;
+        for (int quantity : combination) {
+            totalPrice += this.schemes.get(quantity);
+        }
+        return totalPrice;
     }
 
 }
