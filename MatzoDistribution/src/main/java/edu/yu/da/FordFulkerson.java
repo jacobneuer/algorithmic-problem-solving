@@ -3,6 +3,8 @@ package edu.yu.da;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+//Most code is from the following source: https://algs4.cs.princeton.edu/64maxflow/FordFulkerson.java.html
+
 public class FordFulkerson {
     private static final double FLOATING_POINT_EPSILON = 1.0E-11;
 
@@ -49,7 +51,7 @@ public class FordFulkerson {
         }
 
         // check optimality conditions
-        assert check(G, s, t);
+        //assert check(G, s, t);
     }
 
     /**

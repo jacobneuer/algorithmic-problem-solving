@@ -1,5 +1,7 @@
 package edu.yu.da;
 
+//Code from the following source: https://algs4.cs.princeton.edu/64maxflow/FlowEdge.java.html
+
 public class FlowEdge {
 
     private final int v;             // from

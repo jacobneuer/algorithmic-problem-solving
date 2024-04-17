@@ -2,6 +2,8 @@ package edu.yu.da;
 
 import java.util.*;
 
+//Most code is from the following source: https://algs4.cs.princeton.edu/64maxflow/FlowNetwork.java.html
+
 public class FlowNetwork {
     private static final String NEWLINE = System.getProperty("line.separator");
 

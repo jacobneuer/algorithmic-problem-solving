@@ -2,6 +2,7 @@ package edu.yu.da;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+//Code from the following: https://algs4.cs.princeton.edu/13stacks/Bag.java.html
 
 public class Bag<Item> implements Iterable<Item> {
     private Node<Item> first;    // beginning of bag
