@@ -42,6 +42,7 @@ public class FlowNetwork {
     public void addEdge(FlowEdge e) {
         int v = e.from();
         int w = e.to();
+        //Add e to v's edges to
         if (adj.containsKey(v)) {
             ArrayList<FlowEdge> list = adj.get(v);
             list.add(e);
@@ -50,6 +51,16 @@ public class FlowNetwork {
             ArrayList<FlowEdge> list = new ArrayList<>();
             list.add(e);
             adj.put(v, list);
+        }
+        //If w was not added yet to the graph, add it
+        if (adj.containsKey(w)) {
+            ArrayList<FlowEdge> list = adj.get(w);
+            list.add(e);
+        }
+        else {
+            ArrayList<FlowEdge> list = new ArrayList<>();
+            list.add(e);
+            adj.put(w, list);
         }
         E++;
     }

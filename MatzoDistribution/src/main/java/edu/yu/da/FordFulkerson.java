@@ -94,7 +94,7 @@ public class FordFulkerson {
         queue.addLast(s);
         marked[s] = true;
         while (!queue.isEmpty() && !marked[t]) {
-            int v = queue.getFirst();
+            int v = queue.pollFirst();
 
             for (FlowEdge e : G.adj(v)) {
                 int w = e.other(v);

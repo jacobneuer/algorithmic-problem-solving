@@ -28,6 +28,7 @@ public class MatzoDistributionTest {
         m.roadExists("A", "C", 2);
         m.roadExists("B", "D", 3);
         m.roadExists("C", "D", 4);
+        m.roadExists("B", "C", 5);
         assertEquals(3, m.max());
     }
 
