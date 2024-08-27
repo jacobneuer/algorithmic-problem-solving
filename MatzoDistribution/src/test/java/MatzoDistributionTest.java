@@ -84,8 +84,8 @@ public class MatzoDistributionTest {
         m.roadExists("C", "D", 3);
         m.roadExists("B", "C", 3);
 
-        assertThrows(IllegalArgumentException.class, () -> m.roadExists("A", "B", 1));
-        assertThrows(IllegalArgumentException.class, () -> m.roadExists("B", "A", 1));
+        assertThrows(IllegalArgumentException.class, () -> m.roadExists("A", "B", 1), "Road from A to B already exists");
+        assertThrows(IllegalArgumentException.class, () -> m.roadExists("C", "B", 1), "Road from B to C already exists");
 
         assertEquals(1, m.max());
     }
@@ -95,6 +95,14 @@ public class MatzoDistributionTest {
     public void testFour() {
         MatzoDistribution m = new MatzoDistribution("A", 3, "D");
         assertEquals(0, m.max());
+    }
+
+    @DisplayName("Test Simple Two Vertex Graph")
+    @Test
+    public void testFive() {
+        MatzoDistribution m = new MatzoDistribution("A", 3, "D");
+        m.roadExists("A", "D", 1);
+        assertEquals(1, m.max());
     }
 
 }
